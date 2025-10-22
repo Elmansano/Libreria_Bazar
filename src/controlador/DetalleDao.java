@@ -60,11 +60,14 @@ public class DetalleDao {
         granTotalStyle.setDataFormat(workbook.createDataFormat().getFormat("#,##0.00"));
 
         // ===== Consulta Ventas =====
-        String sqlVentas = "SELECT id, fecha, cliente, total FROM ventas ORDER BY id";
+        String sqlVentas = "SELECT id, fecha, cliente, total FROM ventas WHERE DATE(fecha) = ? ORDER BY id";
 
         try {
             con = cn.getConnection();
             ps = con.prepareStatement(sqlVentas);
+            // Obtener la fecha actual en formato yyyy-MM-dd
+            String fechaActual = java.time.LocalDate.now().toString();
+            ps.setString(1, fechaActual);
             rs = ps.executeQuery();
 
             while (rs.next()) {

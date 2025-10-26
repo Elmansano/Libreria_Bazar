@@ -3,7 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/modelo/Cliente.java</file>
+            <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/modelo/Combo.java</file>
+            <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/controlador/ClienteDao.java</file>
+            <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/modelo/Productos.java</file>
+            <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/modelo/Detalle.java</file>
             <file>file:/C:/Users/FRANCIS/Documents/VI%20CICLO/Curso%20Integrador%20I/Libreria_Bazar/src/vista/Login.java</file>
         </group>
     </open-files>

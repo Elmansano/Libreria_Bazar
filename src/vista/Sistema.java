@@ -647,62 +647,40 @@ public final class Sistema extends javax.swing.JFrame {
     }
   
   public void exportarProductosAExcel() {
-    try {
-        System.out.println("Inicio exportarProductosAExcel");
+    // 1. Llamar al DAO para generar el libro de trabajo en memoria
+    Workbook workbook = proDao.generarReporteProductos();
 
-        List<Productos> lista = proDao.ListarProductos();
-        System.out.println("Productos obtenidos: " + lista.size());
+    // 2. Verificar si el libro se generó correctamente
+    if (workbook == null) {
+        JOptionPane.showMessageDialog(this, "Error al generar los datos para el reporte de productos.", "Error de Reporte", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
 
-        SXSSFWorkbook workbook = new SXSSFWorkbook(); // ✅ SXSSF
-        SXSSFSheet sheet = (SXSSFSheet) workbook.createSheet("Inventario");
+    // 3. Usar JFileChooser para que el usuario elija dónde guardar
+    JFileChooser fileChooser = new JFileChooser();
+    fileChooser.setDialogTitle("Guardar Reporte de Productos");
+    fileChooser.setSelectedFile(new File("InventarioProductos.xlsx"));
+    fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos Excel (*.xlsx)", "xlsx"));
 
-        // Habilitar tracking para autoSizeColumn
-        sheet.trackAllColumnsForAutoSizing();
+    int userSelection = fileChooser.showSaveDialog(this);
 
-        // Cabecera
-        Row header = sheet.createRow(0);
-        header.createCell(0).setCellValue("ID");
-        header.createCell(1).setCellValue("Código");
-        header.createCell(2).setCellValue("Nombre");
-        header.createCell(3).setCellValue("Proveedor");
-        header.createCell(4).setCellValue("Stock");
-        header.createCell(5).setCellValue("Precio");
-
-        // Contenido
-        int rowNum = 1;
-        for (Productos p : lista) {
-            System.out.println("Procesando: " + p.getNombre());
-            Row row = sheet.createRow(rowNum++);
-            row.createCell(0).setCellValue(p.getId());
-            row.createCell(1).setCellValue(p.getCodigo());
-            row.createCell(2).setCellValue(p.getNombre());
-            row.createCell(3).setCellValue(p.getProveedorPro());
-            row.createCell(4).setCellValue(p.getStock());
-            row.createCell(5).setCellValue(p.getPrecio());
+    if (userSelection == JFileChooser.APPROVE_OPTION) {
+        File fileToSave = fileChooser.getSelectedFile();
+        // Asegurarse de que el archivo tenga la extensión .xlsx
+        if (!fileToSave.getName().toLowerCase().endsWith(".xlsx")) {
+            fileToSave = new File(fileToSave.getAbsolutePath() + ".xlsx");
         }
 
-        // Ajustar columnas
-        for (int i = 0; i < 6; i++) {
-            sheet.autoSizeColumn(i);
+        // 4. Escribir el libro de trabajo en el archivo elegido
+        try (FileOutputStream fileOut = new FileOutputStream(fileToSave)) {
+            workbook.write(fileOut);
+            // Es importante cerrar el workbook para liberar recursos, especialmente con SXSSF
+            workbook.close();
+            JOptionPane.showMessageDialog(this, "Reporte de productos generado correctamente!", "Reporte Generado", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error al guardar el archivo Excel: " + ex.getMessage(), "Error de Guardado", JOptionPane.ERROR_MESSAGE);
         }
-
-        // Guardar archivo
-        JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Guardar Excel");
-        fileChooser.setSelectedFile(new File("InventarioProductos.xlsx"));
-        int userSelection = fileChooser.showSaveDialog(null);
-
-        if (userSelection == JFileChooser.APPROVE_OPTION) {
-            try (FileOutputStream fileOut = new FileOutputStream(fileChooser.getSelectedFile())) {
-                workbook.write(fileOut);
-                workbook.close();
-                JOptionPane.showMessageDialog(null, "Archivo Excel generado correctamente!");
-            }
-        }
-
-    } catch (Exception e) {
-        e.printStackTrace();
-        JOptionPane.showMessageDialog(null, "Error al exportar Excel: " + e.getMessage());
     }
 }
     
@@ -2172,12 +2150,13 @@ public final class Sistema extends javax.swing.JFrame {
     private void btnGenerarVentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarVentaActionPerformed
         // TODO add your handling code here:
         if (TableVenta.getRowCount() > 0) {
-            if (!"".equals(txtNombreClienteventa.getText())) {
-                RegistrarVenta();
-                RegistrarDetalle();
-                ActualizarStock();
-                LimpiarTableVenta();
-                LimpiarClienteventa();
+            if (!"".equals(txtIdCV.getText())) {
+                if (RegistrarVenta()) {
+                    RegistrarDetalle();
+                    ActualizarStock();
+                    LimpiarTableVenta();
+                    LimpiarClienteventa();
+                }
             } else {
                 JOptionPane.showMessageDialog(null, "Debes buscar un cliente");
             }
@@ -2721,15 +2700,26 @@ public final class Sistema extends javax.swing.JFrame {
         txtIdVenta.setText("");
     }
 
-    private void RegistrarVenta() {
-        int cliente = Integer.parseInt(txtIdCV.getText());
+    private boolean RegistrarVenta() {
         String vendedor = LabelVendedor.getText();
         double monto = Totalpagar;
-        v.setCliente(cliente);
+        
+        int clienteId;
+        try {
+            clienteId = Integer.parseInt(txtIdCV.getText());
+            System.out.println("DEBUG: ID de cliente parseado: " + clienteId);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID de Cliente inválido. Por favor, vuelva a seleccionar el cliente.");
+            return false;
+        }
+
+        v.setCliente(clienteId);
+        System.out.println("DEBUG: ID de cliente en objeto Venta: " + v.getCliente());
         v.setVendedor(vendedor);
         v.setTotal(monto);
         v.setFecha(fechaSQL);
         Vdao.RegistrarVenta(v);
+        return true;
     }
 
     private void RegistrarDetalle() {

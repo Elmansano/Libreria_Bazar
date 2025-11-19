@@ -5,7 +5,6 @@
  */
 package vista;
 
-import com.sun.jdi.connect.spi.Connection;
 import modelo.Cliente;
 import controlador.ClienteDao;
 import controlador.Conexion;

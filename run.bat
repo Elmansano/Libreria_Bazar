@@ -1,0 +1,26 @@
+@echo off
+set CLASSPATH=build/classes
+set CLASSPATH=%CLASSPATH%;dist/lib/AbsoluteLayout.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/commons-collections4-4.4.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/commons-compress-1.26.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/commons-io-2.16.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/commons-math3-3.6.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/hamcrest-core-1.3.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/itextpdf-5.5.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/jcalendar-1.4.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/jcommon-1.0.24-javadoc.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/jcommon-1.0.24.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/jfreechart-1.5.0-javadoc.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/jfreechart-1.5.0.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/junit-4.13.2.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/log4j-api-2.20.0.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/log4j-core-2.20.0.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/mysql-connector-java-8.0.19.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/poi-5.4.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/poi-ooxml-5.4.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/SparseBitSet-1.2.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/xmlbeans-5.2.1.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/ooxml-schemas-1.4.jar
+set CLASSPATH=%CLASSPATH%;dist/lib/stax-api-1.0.1.jar
+
+java vista.Login
